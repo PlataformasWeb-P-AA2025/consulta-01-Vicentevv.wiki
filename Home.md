@@ -21,15 +21,6 @@ MongoDB es una base de datos NoSQL orientada a documentos, diseñada para almace
 
 ### 2.2 Instrucciones de instalación
 
-#### En Windows:
-
-1. Ir al sitio oficial: [https://www.mongodb.com/try/download/community](https://www.mongodb.com/try/download/community)
-2. Descargar el instalador MSI para Windows.
-3. Ejecutar el instalador:
-   - Seleccionar “Complete Setup”
-   - Marcar la opción "Install MongoDB Compass" (opcional)
-4. Finalizar la instalación.
-
 #### En Linux (Debian/Ubuntu):
 
 ```bash
@@ -39,13 +30,6 @@ sudo systemctl start mongodb
 sudo systemctl enable mongodb
 ```
 
-#### En macOS (usando Homebrew):
-
-```bash
-brew tap mongodb/brew
-brew install mongodb-community
-brew services start mongodb/brew/mongodb-community
-```
 
 ---
 
