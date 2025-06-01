@@ -24,12 +24,23 @@ MongoDB es una base de datos NoSQL orientada a documentos, diseñada para almace
 #### En Linux (Debian/Ubuntu):
 
 ```bash
+wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
 sudo apt update
-sudo apt install -y mongodb
-sudo systemctl start mongodb
-sudo systemctl enable mongodb
+sudo apt install -y mongodb-org
+sudo systemctl start mongod
+sudo systemctl enable mongod
 ```
 
+> ⚠️ Si usas Ubuntu 20.04, reemplaza `jammy` por `focal`.
+
+#### En macOS (usando Homebrew):
+
+```bash
+brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb/brew/mongodb-community
+```
 
 ---
 
@@ -106,3 +117,21 @@ db.registros.find({ año: 2022 })
 - Pandas Library: https://pandas.pydata.org/
 - PyMongo Documentation: https://pymongo.readthedocs.io/
 - MongoDB Installation Guide: https://www.mongodb.com/docs/manual/installation/
+
+---
+
+## 7. Instalación de dependencias en Python
+
+Para ejecutar correctamente el script que conecta y carga datos a MongoDB desde archivos Excel, es necesario instalar las siguientes librerías:
+
+### Instalar con pip:
+
+```bash
+pip3 install pymongo pandas openpyxl
+```
+
+> `pymongo`: permite conectar Python con MongoDB.  
+> `pandas`: se usa para leer y manipular los datos de Excel.  
+> `openpyxl`: permite a pandas leer archivos `.xlsx`.
+
+Asegúrate de tener `pip3` instalado. Si usas un entorno virtual, actívalo antes de instalar los paquetes.
