@@ -13,40 +13,27 @@ MongoDB es una base de datos NoSQL orientada a documentos, diseñada para almace
 
 ## 2. Instalación de MongoDB
 
-### 2.1 Requisitos previos
+### 2.1 Instalación manual en Linux con paquetes `.deb`
 
-- Sistema operativo (Windows, Linux o macOS)
-- Acceso a internet
-- Permisos de administrador
-
-### 2.2 Instrucciones de instalación
-
-#### En Linux (Debian/Ubuntu):
+Se realizó la instalación de MongoDB utilizando archivos `.deb` descargados previamente:
 
 ```bash
-wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
-sudo apt update
-sudo apt install -y mongodb-org
-sudo systemctl start mongod
-sudo systemctl enable mongod
+sudo dpkg -i mongodb-org-server_8.0.9_amd64.deb
+sudo systemctl start mongod.service
+sudo systemctl status mongod.service
+sudo dpkg -i mongodb-compass_1.46.2_amd64.deb
 ```
 
-> ⚠️ Si usas Ubuntu 20.04, reemplaza `jammy` por `focal`.
-
-#### En macOS (usando Homebrew):
-
-```bash
-brew tap mongodb/brew
-brew install mongodb-community
-brew services start mongodb/brew/mongodb-community
-```
+- El primer comando instala el servidor MongoDB.  
+- El segundo inicia el servicio `mongod`.  
+- El tercero verifica el estado del servicio para confirmar que está activo.  
+- El último comando instala MongoDB Compass, la interfaz gráfica para la administración de MongoDB.
 
 ---
 
 ## 3. Creación de una base de datos en MongoDB
 
-1. Abrir la terminal y ejecutar `mongosh` para ingresar al shell de MongoDB.
+1. Abrir la terminal y ejecutar `mongosh` para ingresar al shell de MongoDB.  
 2. Crear una base de datos:
 
 ```javascript
@@ -113,10 +100,9 @@ db.registros.find({ año: 2022 })
 
 ## 6. Bibliografía
 
-- MongoDB Official Docs: https://www.mongodb.com/docs/manual/
-- Pandas Library: https://pandas.pydata.org/
+- MongoDB Official Docs: https://www.mongodb.com/docs/manual/  
+- Pandas Library: https://pandas.pydata.org/  
 - PyMongo Documentation: https://pymongo.readthedocs.io/
-- MongoDB Installation Guide: https://www.mongodb.com/docs/manual/installation/
 
 ---
 
@@ -133,5 +119,3 @@ pip3 install pymongo pandas openpyxl
 > `pymongo`: permite conectar Python con MongoDB.  
 > `pandas`: se usa para leer y manipular los datos de Excel.  
 > `openpyxl`: permite a pandas leer archivos `.xlsx`.
-
-Asegúrate de tener `pip3` instalado. Si usas un entorno virtual, actívalo antes de instalar los paquetes.
